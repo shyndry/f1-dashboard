@@ -1,7 +1,7 @@
 import pandas as pd
 
 def get_driver_laps(sessione, pilota):
-    '''Ottiene i giri del pilota'''
+    '''Return the laps of the given driver'''
     giri = sessione.laps
     driver = giri.pick_drivers(pilota).copy()
     driver["LapTimeSec"] = driver["LapTime"].dt.total_seconds()
@@ -9,25 +9,25 @@ def get_driver_laps(sessione, pilota):
 
 
 def only_accurate(giri):
-    '''Mantiene solo i giri con IsAccurate vero'''
+    '''Keep only the laps where IsAccurate is True'''
     driver_acc = giri[giri["IsAccurate"]].copy()
     return driver_acc
 
 
 def filter_lap_range(giri, giro_inizio, giro_fine):
-    '''Restituisce una copia dei giri nell'intervallo, estremi inclusi'''
+    '''Return a copy of the laps within the range, bounds included'''
     maschera = giri['LapNumber'].between(giro_inizio, giro_fine)
     return giri[maschera].copy()
 
 
 def filter_compounds(giri, mescole_selezionate):
-    '''Restituisce una copia dei giri con le mescole selezionate'''
+    '''Return a copy of the laps with the selected compounds'''
     maschera_mescole = giri['Compound'].isin(mescole_selezionate)
     return giri[maschera_mescole].copy()
 
 
 def summarize_stints(giri):
-    '''Riepiloga gli stint dei giri forniti, per un singolo pilota.'''
+    '''Summarise the stints of the given laps, for a single driver.'''
     gruppi = giri.groupby('Stint')
     primi_giri = gruppi['LapNumber'].min()
     ultimi_giri = gruppi['LapNumber'].max()
@@ -39,5 +39,5 @@ def summarize_stints(giri):
 
 
 def get_fastest_lap(giri):
-    '''Restituisce il giro più veloce idoneo oppure None se non disponibile.'''    
+    '''Return the fastest valid lap, or None if not available.'''
     return giri.pick_fastest()

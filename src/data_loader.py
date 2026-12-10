@@ -1,17 +1,17 @@
 import fastf1
 
 def setup_cache(percorso):
-    '''Attiva la cache per la sessione di F1'''
+    '''Enable the FastF1 cache'''
     fastf1.Cache.enable_cache(percorso)
 
-     
+
 def load_session(anno, gp, tipo):
-    ''' Carica la sessione in base ad Anno, Tipo e Gran Premio'''
+    '''Load a session by year, Grand Prix and session type'''
     sessione = fastf1.get_session(anno, gp, tipo)
     sessione.load()
     return sessione
 
 
 def load_schedule(anno):
-    '''Restituisce il calendario dell'anno selezionato, esclusi i test prestagionali.'''
+    '''Return the schedule for the selected year, excluding pre-season testing.'''
     return fastf1.get_event_schedule(anno, include_testing = False)

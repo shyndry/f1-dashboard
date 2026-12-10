@@ -1,5 +1,7 @@
 # F1 Dashboard
 
+[![Tests](https://github.com/shyndry/f1-dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/shyndry/f1-dashboard/actions/workflows/tests.yml)
+
 La Dashboard presente permette di visualizzare tempi sul giro e stint dei piloti scelti dall'utente. Confronta e filtra i giri in base alle richieste dell'utente: giri accurati, scelta delle mescole, scelta degli intervalli di giri. Gli strumenti usati sono: Python, FastF1, pandas, matplotlib e Streamlit.
 
 Stato: in sviluppo (fase 3: Dashboard Streamlit).

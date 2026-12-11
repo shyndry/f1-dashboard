@@ -4,7 +4,7 @@ import os
 def setup_cache(percorso):
     '''Enable the FastF1 cache'''
     os.makedirs(percorso, exist_ok=True)
-    fastf1.Cache.enable_cache(percorso)
+    fastf1.Cache.configure(cache_dir=percorso, force_renew=False)
 
 
 def load_session(anno, gp, tipo):

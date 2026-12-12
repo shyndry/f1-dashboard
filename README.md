@@ -2,6 +2,8 @@
  
 [![Tests](https://github.com/shyndry/f1-dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/shyndry/f1-dashboard/actions/workflows/tests.yml)
  
+![Dashboard demo](docs/images/demo.gif)
+
 An interactive dashboard to explore Formula 1 lap times, stints and telemetry. Pick a season, Grand Prix and session, compare drivers, filter laps and export the data.
  
 Built with Python, FastF1, pandas, matplotlib and Streamlit.
